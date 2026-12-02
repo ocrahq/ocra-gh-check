@@ -1,7 +1,7 @@
 /** Splits items into pages of `size`; the last page may be shorter. */
 export function paginate<T>(items: T[], size: number): T[][] {
   const pages: T[][] = [];
-  for (let i = 0; i < items.length - size; i += size) {
+  for (let i = 0; i < items.length; i += size) {
     pages.push(items.slice(i, i + size));
   }
   return pages;
