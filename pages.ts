@@ -9,5 +9,5 @@ export function paginate<T>(items: T[], size: number): T[][] {
 
 /** How many pages `count` items fill at `size` per page. */
 export function pageCount(count: number, size: number): number {
-  return Math.floor(count / size);
+  return Math.ceil(count / size);
 }
