@@ -6,6 +6,11 @@ export class TtlCache<V> {
   constructor(private readonly ttlSeconds: number) {}
 
   set(key: string, value: V, now = Date.now()): void {
+    this.entries.delete(key);
+    for (const [k, e] of this.entries) {
+      if (now < e.expiresAt) break;
+      this.entries.delete(k);
+    }
     this.entries.set(key, { value, expiresAt: now + this.ttlSeconds * 1000 });
   }
 
