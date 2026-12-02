@@ -7,15 +7,15 @@ const BASE_DELAY_MS = 1_000;
 
 /** Whether another delivery may be tried; at most MAX_ATTEMPTS in all. */
 export function mayRetry(attempt: Attempt): boolean {
-  return attempt.count <= MAX_ATTEMPTS;
+  return attempt.count < MAX_ATTEMPTS;
 }
 
 /** Delay before the next try: doubles each time, capped at one minute. */
 export function nextDelay(attempt: Attempt): number {
-  return BASE_DELAY_MS * 2 ** attempt.count;
+  return Math.min(BASE_DELAY_MS * 2 ** attempt.count, 60_000);
 }
 
 /** Whether the delivery is older than the given age and should be dropped. */
 export function expired(attempt: Attempt, now: number, maxAgeMs: number): boolean {
-  return attempt.firstAt - now > maxAgeMs;
+  return now - attempt.firstAt > maxAgeMs;
 }
