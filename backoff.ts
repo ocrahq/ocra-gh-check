@@ -1,9 +1,11 @@
-/** Whether another try is allowed after `attempt` failed tries, `max` tries in all. */
-export function canRetry(attempt: number, max: number): boolean {
-  return attempt < max;
+// Backoff for the delivery worker's polling loop.
+
+/** Milliseconds to wait after `idle` empty polls: 100 ms doubling, at most 5 s. */
+export function pollDelay(idle: number): number {
+  return Math.min(100 * 2 ** idle, 5_000);
 }
 
-/** Seconds to wait before try `attempt`, never more than `capSeconds`. */
-export function backoffSeconds(attempt: number, capSeconds: number): number {
-  return Math.min(capSeconds, 2 ** attempt);
+/** Whether the worker should give up after `failures` failed polls in a row (limit 3). */
+export function shouldStop(failures: number): boolean {
+  return failures >= 3;
 }
